@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #100E13;
+  --color-stone: #292C39;
+  --color-stone-deep: #181A22;
+  --color-crimson: #641F32;
+  --color-crimson-bright: #9E344D;
+  --color-ember: #C66B38;
+  --color-ember-bright: #E2884C;
+  --color-gold: #B09A69;
+  --color-gold-bright: #D6C18B;
+  --color-spectral: #639C9A;
+  --color-spectral-bright: #8CC4C2;
+  --color-moss: #596747;
+  --color-parchment: #E6DFD3;
+  --color-ash: #9A958E;
+
+  --font-display: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-body: "Lora", "Palatino Linotype", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #100E13;
+    color: #E6DFD3;
+    font-family: var(--font-body);
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #B09A69;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom range slider styled as aged iron & ember */
+input[type="range"].ashen-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #181A22;
+  border: 1px solid rgba(176, 154, 105, 0.35);
+}
+
+input[type="range"].ashen-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #C66B38;
+  border: 2px solid #D6C18B;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+}
+
+input[type="range"].ashen-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #C66B38;
+  border: 2px solid #D6C18B;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bannerReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-boss-banner {
+  animation: bannerReveal 3200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-in,
+  .animate-boss-banner {
+    animation: none;
+  }
+}
